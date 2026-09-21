@@ -22,7 +22,7 @@ from src.simulation.standardized_engine import (
 
 
 # ---------------------------------------------------------
-# FINAL ALGORITHMS
+# ALGORITHMS
 # ---------------------------------------------------------
 
 ALGORITHMS = [
@@ -88,11 +88,36 @@ def mean_std_ci(
         dtype=float,
     )
 
+    # Remove any NaN values defensively.
+    values = values[
+        ~np.isnan(
+            values
+        )
+    ]
+
+    if len(values) == 0:
+
+        return (
+            np.nan,
+            np.nan,
+            np.nan,
+            np.nan,
+        )
+
     n = len(
         values
     )
 
     mean = values.mean()
+
+    if n == 1:
+
+        return (
+            mean,
+            0.0,
+            mean,
+            mean,
+        )
 
     std = values.std(
         ddof=1
@@ -160,12 +185,30 @@ def calculate_pairwise_metrics(
                 ]
             )
 
-            correlation = (
-                spearmanr(
-                    clicks_a,
-                    clicks_b,
-                ).statistic
-            )
+            # Spearman correlation is undefined if either
+            # vector is constant.
+            if (
+                np.all(
+                    clicks_a
+                    == clicks_a[0]
+                )
+                or
+                np.all(
+                    clicks_b
+                    == clicks_b[0]
+                )
+            ):
+
+                correlation = np.nan
+
+            else:
+
+                correlation = (
+                    spearmanr(
+                        clicks_a,
+                        clicks_b,
+                    ).statistic
+                )
 
             top_a = set(
                 np.argsort(
@@ -347,6 +390,10 @@ def main():
         SimulationConfig()
     )
 
+    # -----------------------------------------------------
+    # SMOKE VS FULL CONFIGURATION
+    # -----------------------------------------------------
+
     if args.smoke:
 
         config = replace(
@@ -357,11 +404,15 @@ def main():
 
         num_worlds = 3
 
-        run_label = "SMOKE TEST"
+        run_label = (
+            "SMOKE TEST"
+        )
 
     else:
 
-        config = base_config
+        config = (
+            base_config
+        )
 
         num_worlds = (
             NUM_WORLDS_FINAL
@@ -375,6 +426,10 @@ def main():
         parents=True,
         exist_ok=True,
     )
+
+    # -----------------------------------------------------
+    # LOAD MOVIELENS-DERIVED WORLD
+    # -----------------------------------------------------
 
     (
         preference_scores,
@@ -403,7 +458,7 @@ def main():
     )
 
     # -----------------------------------------------------
-    # SAVE COMPLETE ITEM OUTCOMES
+    # ITEM-LEVEL RESULT STORAGE
     # -----------------------------------------------------
 
     click_cube = np.zeros(
@@ -425,6 +480,10 @@ def main():
     )
 
     world_rows = []
+
+    # -----------------------------------------------------
+    # HEADER
+    # -----------------------------------------------------
 
     print(
         "============================================================"
@@ -489,13 +548,19 @@ def main():
             f"{num_worlds}"
         )
 
-        # EXACT SAME RANDOM WARM-UP
-        # FOR EVERY ALGORITHM.
+        # -------------------------------------------------
+        # IDENTICAL RANDOM WARM-UP FOR ALL ALGORITHMS
+        # -------------------------------------------------
+
         warmup = generate_warmup(
             click_probabilities,
             world_seed,
             config,
         )
+
+        # -------------------------------------------------
+        # IDENTICAL EVALUATION RANDOMNESS
+        # -------------------------------------------------
 
         (
             evaluation_users,
@@ -508,7 +573,7 @@ def main():
         )
 
         # -------------------------------------------------
-        # RUN ALL ALGORITHMS FROM SAME WARM-UP
+        # RUN ALL SIX ALGORITHMS FROM SAME WORLD
         # -------------------------------------------------
 
         for algorithm_index, specification in enumerate(
@@ -524,28 +589,41 @@ def main():
                 end="\r",
             )
 
-            if (
-            specification["algorithm"]
-            == "cf"
-        ):
+            # ---------------------------------------------
+            # RECOMMENDER RANDOM SEED
+            # ---------------------------------------------
 
-            # All CF variants start from the same internal
-            # recommender random streams.
+            if (
+                specification[
+                    "algorithm"
+                ]
+                == "cf"
+            ):
+
+                # All CF variants receive the same initial
+                # recommender random streams.
+                #
+                # epsilon is therefore the deliberate
+                # experimental difference between them.
                 recommender_seed = (
                     world_seed
                     + 10_000_000
                 )
 
-        else:
+            else:
 
-            recommender_seed = (
-                world_seed
-                + 10_000_000
-                + (
-                    algorithm_index
-                    * 100_000
+                recommender_seed = (
+                    world_seed
+                    + 10_000_000
+                    + (
+                        algorithm_index
+                        * 100_000
+                    )
                 )
-            )
+
+            # ---------------------------------------------
+            # SIMULATE ALGORITHM
+            # ---------------------------------------------
 
             result = simulate_algorithm(
                 algorithm=(
@@ -580,6 +658,10 @@ def main():
                 config=config,
             )
 
+            # ---------------------------------------------
+            # SAVE ITEM-LEVEL OUTCOMES
+            # ---------------------------------------------
+
             click_cube[
                 algorithm_index,
                 world,
@@ -593,6 +675,10 @@ def main():
             ] = result[
                 "exposures"
             ]
+
+            # ---------------------------------------------
+            # SAVE WORLD-LEVEL METRICS
+            # ---------------------------------------------
 
             world_rows.append(
                 {
@@ -662,13 +748,14 @@ def main():
                 }
             )
 
+        # Clear progress line after all algorithms finish.
         print(
             " " * 60,
             end="\r",
         )
 
     # -----------------------------------------------------
-    # DATAFRAMES
+    # CREATE DATAFRAMES
     # -----------------------------------------------------
 
     world_df = pd.DataFrame(
@@ -703,7 +790,7 @@ def main():
     )
 
     # -----------------------------------------------------
-    # SAVE RESULTS
+    # SAVE PATHS
     # -----------------------------------------------------
 
     suffix = (
@@ -737,6 +824,10 @@ def main():
         / f"config{suffix}.json"
     )
 
+    # -----------------------------------------------------
+    # SAVE CSV RESULTS
+    # -----------------------------------------------------
+
     world_df.to_csv(
         world_path,
         index=False,
@@ -752,8 +843,13 @@ def main():
         index=False,
     )
 
+    # -----------------------------------------------------
+    # SAVE ITEM-LEVEL RESULTS
+    # -----------------------------------------------------
+
     np.savez_compressed(
         item_path,
+
         algorithm_names=np.array(
             [
                 specification[
@@ -763,14 +859,31 @@ def main():
                 in ALGORITHMS
             ]
         ),
-        click_counts=click_cube,
-        exposure_counts=exposure_cube,
+
+        click_counts=(
+            click_cube
+        ),
+
+        exposure_counts=(
+            exposure_cube
+        ),
+
         underlying_item_relevance=(
             underlying_item_relevance
         ),
-        user_ids=user_ids,
-        movie_ids=movie_ids,
+
+        user_ids=(
+            user_ids
+        ),
+
+        movie_ids=(
+            movie_ids
+        ),
     )
+
+    # -----------------------------------------------------
+    # SAVE CONFIGURATION
+    # -----------------------------------------------------
 
     config_data = {
         "num_worlds":
