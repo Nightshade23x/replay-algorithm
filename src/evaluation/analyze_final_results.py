@@ -5,8 +5,13 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 from scipy.stats import t
-
-
+import sys
+# Ensure Unicode output works when piping through PowerShell.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(
+        encoding="utf-8",
+        errors="replace",
+    )
 # ---------------------------------------------------------
 # PATHS
 # ---------------------------------------------------------
