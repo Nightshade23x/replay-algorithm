@@ -524,6 +524,20 @@ def main():
                 end="\r",
             )
 
+            if (
+            specification["algorithm"]
+            == "cf"
+        ):
+
+            # All CF variants start from the same internal
+            # recommender random streams.
+                recommender_seed = (
+                    world_seed
+                    + 10_000_000
+                )
+
+        else:
+
             recommender_seed = (
                 world_seed
                 + 10_000_000

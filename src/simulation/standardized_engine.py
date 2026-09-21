@@ -550,6 +550,17 @@ def simulate_algorithm(
         recommender_seed
     )
 
+    # Separate random streams for collaborative filtering.
+    # Exploration should not consume random numbers from the
+    # same stream used for CF candidate sampling.
+    rng_cf = np.random.default_rng(
+        recommender_seed + 1_000_000
+    )
+
+    rng_cf_exploration = np.random.default_rng(
+        recommender_seed + 2_000_000
+    )    
+
     if algorithm == "cf":
 
         model = build_cf_model(
@@ -644,7 +655,7 @@ def simulate_algorithm(
             if explore:
 
                 item = random_recommend(
-                    rng_recommender,
+                    rng_cf_exploration,
                     available,
                 )
 
@@ -654,7 +665,7 @@ def simulate_algorithm(
 
                 item = cf_recommend(
                     model,
-                    rng_recommender,
+                    rng_cf,
                     user,
                     available,
                     config,
