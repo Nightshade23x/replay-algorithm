@@ -1,0 +1,26 @@
+V2 EXPOSURE DIVERSITY ANALYSIS
+========================================================================
+
+SUMMARY
+------------------------------------------------------------------------
+           display_name  normalized_entropy_mean  effective_catalogue_size_mean  effective_catalogue_fraction_mean  observed_coverage_mean
+                 Random                 0.998449                     495.202975                           0.990406                 1.00000
+Proportional popularity                 0.968688                     411.601046                           0.823202                 0.99952
+      Greedy popularity                 0.565264                      33.549075                           0.067098                 0.10472
+             CF (eps=0)                 0.690800                      73.226874                           0.146454                 0.48648
+          CF (eps=0.10)                 0.745079                     102.585882                           0.205172                 0.99640
+          CF (eps=0.20)                 0.788734                     134.547495                           0.269095                 0.99996
+
+PAIRED CF DIFFERENCES
+Positive difference means comparison - baseline.
+------------------------------------------------------------------------
+baseline comparison                       metric  num_worlds  mean_difference  std_difference    ci_low   ci_high
+  cf_e00     cf_e10           normalized_entropy          50         0.054279        0.005118  0.052824  0.055733
+  cf_e00     cf_e10     effective_catalogue_size          50        29.359008        2.707335 28.589592 30.128424
+  cf_e00     cf_e10 effective_catalogue_fraction          50         0.058718        0.005415  0.057179  0.060257
+  cf_e00     cf_e20           normalized_entropy          50         0.097934        0.005755  0.096298  0.099569
+  cf_e00     cf_e20     effective_catalogue_size          50        61.320621        3.463700 60.336248 62.304993
+  cf_e00     cf_e20 effective_catalogue_fraction          50         0.122641        0.006927  0.120672  0.124610
+  cf_e10     cf_e20           normalized_entropy          50         0.043655        0.004921  0.042256  0.045053
+  cf_e10     cf_e20     effective_catalogue_size          50        31.961613        3.589137 30.941591 32.981634
+  cf_e10     cf_e20 effective_catalogue_fraction          50         0.063923        0.007178  0.061883  0.065963

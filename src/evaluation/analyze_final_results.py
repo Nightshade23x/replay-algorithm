@@ -23,7 +23,7 @@ PROJECT_ROOT = Path(
 RESULTS_DIR = (
     PROJECT_ROOT
     / "results"
-    / "final_comparison"
+    / "final_comparison_v2"
 )
 
 FIGURE_DIR = (

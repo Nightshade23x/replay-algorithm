@@ -71,7 +71,7 @@ PROJECT_ROOT = Path(
 OUTPUT_DIR = (
     PROJECT_ROOT
     / "results"
-    / "final_comparison"
+    / "final_comparison_v2"
 )
 
 

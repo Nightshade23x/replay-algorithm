@@ -1,0 +1,135 @@
+IMPRESSION CAP ROBUSTNESS ANALYSIS
+========================================================================
+
+WORLD-LEVEL SUMMARY
+------------------------------------------------------------------------
+ max_impressions            display_name  ctr_mean  exposure_gini_mean  catalogue_coverage_mean  relevance_correlation_mean
+               1                  Random  0.390008            0.075601                   1.0000                    0.656420
+               1 Proportional popularity  0.415910            0.338891                   0.9995                    0.625013
+               1       Greedy popularity  0.455820            0.895130                   0.1626                    0.272487
+               1              CF (eps=0)  0.495802            0.839907                   0.6204                    0.494202
+               1           CF (eps=0.10)  0.488254            0.776855                   0.9978                    0.481532
+               1           CF (eps=0.20)  0.481252            0.707600                   1.0000                    0.520634
+               3                  Random  0.388374            0.078157                   1.0000                    0.646501
+               3 Proportional popularity  0.414340            0.345884                   0.9994                    0.611314
+               3       Greedy popularity  0.441290            0.942944                   0.1053                    0.245677
+               3              CF (eps=0)  0.499334            0.890800                   0.4792                    0.444509
+               3           CF (eps=0.10)  0.493768            0.817980                   0.9975                    0.451727
+               3           CF (eps=0.20)  0.483992            0.739099                   0.9999                    0.489955
+               5                  Random  0.388374            0.078154                   1.0000                    0.646174
+               5 Proportional popularity  0.414362            0.346625                   0.9999                    0.609631
+               5       Greedy popularity  0.427908            0.951018                   0.1028                    0.238017
+               5              CF (eps=0)  0.498614            0.893263                   0.4712                    0.448615
+               5           CF (eps=0.10)  0.492794            0.820622                   0.9965                    0.449177
+               5           CF (eps=0.20)  0.484608            0.740326                   1.0000                    0.487327
+
+REPRODUCIBILITY WITH WORLD-LEVEL JACKKNIFE 95% CI
+------------------------------------------------------------------------
+ max_impressions            display_name  rank_correlation_mean  rank_correlation_ci_low  rank_correlation_ci_high  top20_overlap_mean  top20_overlap_ci_low  top20_overlap_ci_high
+               1                  Random               0.435710                 0.418738                  0.452682            0.203947              0.165590               0.242305
+               1 Proportional popularity               0.402764                 0.383400                  0.422128            0.326579              0.288882               0.364276
+               1       Greedy popularity               0.095694                 0.078395                  0.112993            0.253158              0.223338               0.282978
+               1              CF (eps=0)               0.269040                 0.245286                  0.292793            0.550000              0.509132               0.590868
+               1           CF (eps=0.10)               0.249968                 0.234161                  0.265774            0.516316              0.458166               0.574465
+               1           CF (eps=0.20)               0.290133                 0.272594                  0.307673            0.476842              0.435398               0.518286
+               3                  Random               0.423832                 0.411622                  0.436041            0.210789              0.167193               0.254386
+               3 Proportional popularity               0.386919                 0.374762                  0.399076            0.299474              0.260866               0.338082
+               3       Greedy popularity               0.079832                 0.058589                  0.101075            0.132632              0.109172               0.156092
+               3              CF (eps=0)               0.227727                 0.206452                  0.249002            0.473684              0.420485               0.526883
+               3           CF (eps=0.10)               0.222495                 0.210302                  0.234688            0.514474              0.474731               0.554216
+               3           CF (eps=0.20)               0.259206                 0.241723                  0.276688            0.503947              0.461186               0.546709
+               5                  Random               0.423465                 0.411126                  0.435804            0.210000              0.170644               0.249356
+               5 Proportional popularity               0.383678                 0.371750                  0.395605            0.301579              0.263278               0.339880
+               5       Greedy popularity               0.066935                 0.048576                  0.085295            0.092105              0.073111               0.111100
+               5              CF (eps=0)               0.227598                 0.208894                  0.246303            0.484474              0.445360               0.523588
+               5           CF (eps=0.10)               0.222345                 0.209538                  0.235153            0.506842              0.463849               0.549835
+               5           CF (eps=0.20)               0.254230                 0.236520                  0.271940            0.521842              0.485187               0.558497
+
+PAIRED IMPRESSION-CAP DIFFERENCES
+Positive difference means comparison cap - baseline cap.
+------------------------------------------------------------------------
+              algorithm            display_name  baseline_cap  comparison_cap                 metric  num_worlds  mean_difference  std_difference    ci_low   ci_high
+                 random                  Random             1               3                    ctr          20    -1.634000e-03        0.002180 -0.002654 -0.000614
+                 random                  Random             1               3        shown_relevance          20    -1.525762e-03        0.000738 -0.001871 -0.001181
+                 random                  Random             1               3        popularity_gini          20    -2.728738e-03        0.005553 -0.005327 -0.000130
+                 random                  Random             1               3          exposure_gini          20     2.556624e-03        0.003933  0.000716  0.004397
+                 random                  Random             1               3     catalogue_coverage          20     0.000000e+00        0.000000  0.000000  0.000000
+                 random                  Random             1               3  relevance_correlation          20    -9.918631e-03        0.022193 -0.020305  0.000468
+                 random                  Random             1               3 top_k_relevance_recall          20     1.250000e-02        0.103714 -0.036040  0.061040
+                 random                  Random             3               5                    ctr          20    -2.775558e-18        0.000147 -0.000069  0.000069
+                 random                  Random             3               5        shown_relevance          20    -1.692931e-05        0.000083 -0.000056  0.000022
+                 random                  Random             3               5        popularity_gini          20    -9.465909e-05        0.000478 -0.000318  0.000129
+                 random                  Random             3               5          exposure_gini          20    -3.000000e-06        0.000333 -0.000159  0.000153
+                 random                  Random             3               5     catalogue_coverage          20     0.000000e+00        0.000000  0.000000  0.000000
+                 random                  Random             3               5  relevance_correlation          20    -3.276545e-04        0.001732 -0.001138  0.000483
+                 random                  Random             3               5 top_k_relevance_recall          20     5.000000e-03        0.032036 -0.009993  0.019993
+proportional_popularity Proportional popularity             1               3                    ctr          20    -1.570000e-03        0.002431 -0.002708 -0.000432
+proportional_popularity Proportional popularity             1               3        shown_relevance          20    -1.319502e-03        0.001458 -0.002002 -0.000637
+proportional_popularity Proportional popularity             1               3        popularity_gini          20     3.093428e-03        0.010898 -0.002007  0.008194
+proportional_popularity Proportional popularity             1               3          exposure_gini          20     6.993816e-03        0.011029  0.001832  0.012156
+proportional_popularity Proportional popularity             1               3     catalogue_coverage          20    -1.000000e-04        0.001651 -0.000873  0.000673
+proportional_popularity Proportional popularity             1               3  relevance_correlation          20    -1.369948e-02        0.023682 -0.024783 -0.002616
+proportional_popularity Proportional popularity             1               3 top_k_relevance_recall          20    -3.250000e-02        0.089259 -0.074274  0.009274
+proportional_popularity Proportional popularity             3               5                    ctr          20     2.200000e-05        0.001325 -0.000598  0.000642
+proportional_popularity Proportional popularity             3               5        shown_relevance          20    -1.225129e-04        0.000358 -0.000290  0.000045
+proportional_popularity Proportional popularity             3               5        popularity_gini          20     7.058369e-04        0.005110 -0.001686  0.003097
+proportional_popularity Proportional popularity             3               5          exposure_gini          20     7.403440e-04        0.003468 -0.000883  0.002363
+proportional_popularity Proportional popularity             3               5     catalogue_coverage          20     5.000000e-04        0.001100 -0.000015  0.001015
+proportional_popularity Proportional popularity             3               5  relevance_correlation          20    -1.682724e-03        0.008462 -0.005643  0.002277
+proportional_popularity Proportional popularity             3               5 top_k_relevance_recall          20     1.000000e-02        0.057583 -0.016950  0.036950
+      greedy_popularity       Greedy popularity             1               3                    ctr          20    -1.453000e-02        0.011181 -0.019763 -0.009297
+      greedy_popularity       Greedy popularity             1               3        shown_relevance          20    -1.516061e-02        0.011752 -0.020661 -0.009661
+      greedy_popularity       Greedy popularity             1               3        popularity_gini          20     3.808964e-02        0.000945  0.037647  0.038532
+      greedy_popularity       Greedy popularity             1               3          exposure_gini          20     4.781356e-02        0.000957  0.047366  0.048262
+      greedy_popularity       Greedy popularity             1               3     catalogue_coverage          20    -5.730000e-02        0.009974 -0.061968 -0.052632
+      greedy_popularity       Greedy popularity             1               3  relevance_correlation          20    -2.681087e-02        0.044451 -0.047615 -0.006007
+      greedy_popularity       Greedy popularity             1               3 top_k_relevance_recall          20    -1.325000e-01        0.107941 -0.183018 -0.081982
+      greedy_popularity       Greedy popularity             3               5                    ctr          20    -1.338200e-02        0.003759 -0.015141 -0.011623
+      greedy_popularity       Greedy popularity             3               5        shown_relevance          20    -1.297554e-02        0.003685 -0.014700 -0.011251
+      greedy_popularity       Greedy popularity             3               5        popularity_gini          20     5.903770e-03        0.000536  0.005653  0.006154
+      greedy_popularity       Greedy popularity             3               5          exposure_gini          20     8.074528e-03        0.000526  0.007829  0.008320
+      greedy_popularity       Greedy popularity             3               5     catalogue_coverage          20    -2.500000e-03        0.005145 -0.004908 -0.000092
+      greedy_popularity       Greedy popularity             3               5  relevance_correlation          20    -7.659607e-03        0.016034 -0.015164 -0.000155
+      greedy_popularity       Greedy popularity             3               5 top_k_relevance_recall          20    -5.000000e-02        0.053803 -0.075180 -0.024820
+                 cf_e00              CF (eps=0)             1               3                    ctr          20     3.532000e-03        0.006373  0.000549  0.006515
+                 cf_e00              CF (eps=0)             1               3        shown_relevance          20     2.291707e-03        0.005976 -0.000505  0.005089
+                 cf_e00              CF (eps=0)             1               3        popularity_gini          20     3.748519e-02        0.003558  0.035820  0.039150
+                 cf_e00              CF (eps=0)             1               3          exposure_gini          20     5.089349e-02        0.004505  0.048785  0.053002
+                 cf_e00              CF (eps=0)             1               3     catalogue_coverage          20    -1.412000e-01        0.025771 -0.153261 -0.129139
+                 cf_e00              CF (eps=0)             1               3  relevance_correlation          20    -4.969281e-02        0.044374 -0.070460 -0.028925
+                 cf_e00              CF (eps=0)             1               3 top_k_relevance_recall          20    -6.750000e-02        0.117288 -0.122393 -0.012607
+                 cf_e00              CF (eps=0)             3               5                    ctr          20    -7.200000e-04        0.004414 -0.002786  0.001346
+                 cf_e00              CF (eps=0)             3               5        shown_relevance          20    -5.520352e-04        0.004219 -0.002527  0.001423
+                 cf_e00              CF (eps=0)             3               5        popularity_gini          20     1.786197e-03        0.002410  0.000658  0.002914
+                 cf_e00              CF (eps=0)             3               5          exposure_gini          20     2.463304e-03        0.003068  0.001027  0.003899
+                 cf_e00              CF (eps=0)             3               5     catalogue_coverage          20    -8.000000e-03        0.017616 -0.016244  0.000244
+                 cf_e00              CF (eps=0)             3               5  relevance_correlation          20     4.106198e-03        0.031866 -0.010808  0.019020
+                 cf_e00              CF (eps=0)             3               5 top_k_relevance_recall          20     1.250000e-02        0.072321 -0.021347  0.046347
+                 cf_e10           CF (eps=0.10)             1               3                    ctr          20     5.514000e-03        0.004293  0.003505  0.007523
+                 cf_e10           CF (eps=0.10)             1               3        shown_relevance          20     4.822962e-03        0.004169  0.002872  0.006774
+                 cf_e10           CF (eps=0.10)             1               3        popularity_gini          20     3.154544e-02        0.003277  0.030012  0.033079
+                 cf_e10           CF (eps=0.10)             1               3          exposure_gini          20     4.112424e-02        0.004204  0.039157  0.043092
+                 cf_e10           CF (eps=0.10)             1               3     catalogue_coverage          20    -3.000000e-04        0.002922 -0.001667  0.001067
+                 cf_e10           CF (eps=0.10)             1               3  relevance_correlation          20    -2.980457e-02        0.031527 -0.044560 -0.015049
+                 cf_e10           CF (eps=0.10)             1               3 top_k_relevance_recall          20     1.750000e-02        0.106715 -0.032444  0.067444
+                 cf_e10           CF (eps=0.10)             3               5                    ctr          20    -9.740000e-04        0.003662 -0.002688  0.000740
+                 cf_e10           CF (eps=0.10)             3               5        shown_relevance          20    -1.298846e-03        0.003572 -0.002971  0.000373
+                 cf_e10           CF (eps=0.10)             3               5        popularity_gini          20     1.392062e-03        0.002139  0.000391  0.002393
+                 cf_e10           CF (eps=0.10)             3               5          exposure_gini          20     2.641928e-03        0.002493  0.001475  0.003809
+                 cf_e10           CF (eps=0.10)             3               5     catalogue_coverage          20    -1.000000e-03        0.004026 -0.002884  0.000884
+                 cf_e10           CF (eps=0.10)             3               5  relevance_correlation          20    -2.550445e-03        0.019649 -0.011746  0.006645
+                 cf_e10           CF (eps=0.10)             3               5 top_k_relevance_recall          20    -1.000000e-02        0.078807 -0.046883  0.026883
+                 cf_e20           CF (eps=0.20)             1               3                    ctr          20     2.740000e-03        0.004525  0.000622  0.004858
+                 cf_e20           CF (eps=0.20)             1               3        shown_relevance          20     3.218594e-03        0.004272  0.001219  0.005218
+                 cf_e20           CF (eps=0.20)             1               3        popularity_gini          20     2.519146e-02        0.003708  0.023456  0.026927
+                 cf_e20           CF (eps=0.20)             1               3          exposure_gini          20     3.149894e-02        0.002961  0.030113  0.032885
+                 cf_e20           CF (eps=0.20)             1               3     catalogue_coverage          20    -1.000000e-04        0.000447 -0.000309  0.000109
+                 cf_e20           CF (eps=0.20)             1               3  relevance_correlation          20    -3.067951e-02        0.028713 -0.044117 -0.017242
+                 cf_e20           CF (eps=0.20)             1               3 top_k_relevance_recall          20     3.000000e-02        0.103110 -0.018257  0.078257
+                 cf_e20           CF (eps=0.20)             3               5                    ctr          20     6.160000e-04        0.004251 -0.001373  0.002605
+                 cf_e20           CF (eps=0.20)             3               5        shown_relevance          20     3.131717e-04        0.003204 -0.001186  0.001813
+                 cf_e20           CF (eps=0.20)             3               5        popularity_gini          20     1.469649e-03        0.002632  0.000238  0.002701
+                 cf_e20           CF (eps=0.20)             3               5          exposure_gini          20     1.227080e-03        0.002456  0.000078  0.002377
+                 cf_e20           CF (eps=0.20)             3               5     catalogue_coverage          20     1.000000e-04        0.000447 -0.000109  0.000309
+                 cf_e20           CF (eps=0.20)             3               5  relevance_correlation          20    -2.627601e-03        0.019666 -0.011832  0.006576
+                 cf_e20           CF (eps=0.20)             3               5 top_k_relevance_recall          20     1.250000e-02        0.090139 -0.029686  0.054686

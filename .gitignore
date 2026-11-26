@@ -1,8 +1,21 @@
+
 .venv/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+.env
 
 data/raw/
-results/
+
 data/processed/*
 !data/processed/.gitkeep
+
+results/*
+!results/final_comparison_v2/
+!results/impression_cap_robustness/
+!results/controlled_experiments/
+
+# Exclude temporary test outputs and console logs
+results/**/*_smoke.*
+results/**/console_output.txt
+results/**/analysis_console.txt

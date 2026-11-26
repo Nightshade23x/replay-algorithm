@@ -1,0 +1,53 @@
+{
+    "num_worlds": 20,
+    "base_seed": 2026,
+    "max_impressions_values": [
+        1,
+        3,
+        5
+    ],
+    "base_simulation": {
+        "warmup_interactions": 5000,
+        "evaluation_interactions": 25000,
+        "candidate_pool_size": 50,
+        "max_impressions_per_user_item": 3,
+        "popularity_alpha": 1.0,
+        "popularity_prior": 1.0,
+        "latent_dim": 16,
+        "learning_rate": 0.04,
+        "regularization": 0.002,
+        "top_k": 20
+    },
+    "algorithms": [
+        {
+            "name": "random",
+            "algorithm": "random",
+            "epsilon": 0.0
+        },
+        {
+            "name": "proportional_popularity",
+            "algorithm": "proportional_popularity",
+            "epsilon": 0.0
+        },
+        {
+            "name": "greedy_popularity",
+            "algorithm": "greedy_popularity",
+            "epsilon": 0.0
+        },
+        {
+            "name": "cf_e00",
+            "algorithm": "cf",
+            "epsilon": 0.0
+        },
+        {
+            "name": "cf_e10",
+            "algorithm": "cf",
+            "epsilon": 0.1
+        },
+        {
+            "name": "cf_e20",
+            "algorithm": "cf",
+            "epsilon": 0.2
+        }
+    ]
+}
