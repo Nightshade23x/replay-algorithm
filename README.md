@@ -287,3 +287,125 @@ experiments. Numerical reproduction may depend on the Python
 environment, dependency versions and numerical libraries used.
 The requirements file records the environment available at
 the time of repository finalisation.
+
+
+## Controlled-Experiment Uncertainty and Theoretical Analysis
+
+The original controlled experiments were replayed using
+the same simulation functions, parameters and random seeds
+to recover world-level outcomes. All five reported
+early-advantage estimates and all 25 archived feedback-strength
+conditions were reproduced.
+
+### Early-Advantage Uncertainty
+
+Tie-adjusted win probabilities under proportional popularity
+across 1,000 worlds per condition.
+
+| Initial advantage | Win probability | Approximate 95% CI |
+|---:|---:|---:|
+| 0% | 0.4770 | [0.4460, 0.5080] |
+| 1% | 0.5075 | [0.4765, 0.5385] |
+| 5% | 0.6205 | [0.5904, 0.6506] |
+| 10% | 0.7385 | [0.7112, 0.7658] |
+| 20% | 0.8990 | [0.8803, 0.9177] |
+
+All four paired confidence intervals comparing positive
+initial advantages with the zero-advantage condition
+exclude zero.
+
+For a 1% initial advantage, the paired increase is 0.0305
+with a 95% confidence interval of [0.0201, 0.0409].
+However, the individual confidence interval for win
+probability includes 0.5.
+
+### Feedback-Strength Uncertainty
+
+For a 20% initial advantage, increasing the feedback
+exponent from 0 to 2 increases the tie-adjusted win
+probability from 0.488 to 0.988.
+
+The paired difference is 0.500, with an approximate
+95% confidence interval of [0.4559, 0.5441].
+
+Confidence intervals are calculated using Student's
+t-distribution applied to world-level win scores or
+matched differences. They are approximate, pointwise
+intervals without adjustment for multiple comparisons.
+
+The linear-reinforcement conditions in the feedback-strength
+experiment reuse the first 500 corresponding worlds of
+the early-advantage experiment. They are therefore not
+independent replications.
+
+### Theoretical Popularity Difference
+
+Under linear reinforcement, the prior-adjusted relative
+popularity share is a martingale. Nevertheless, the expected
+signed popularity difference can increase.
+
+For an initial prior-adjusted share s0 and T future
+interactions, the expected future positive-response
+difference is:
+
+    E[F_A - F_B] = (T / 2) * (2 * s0 - 1)
+
+The theoretical expectations are compared with the
+observed means across 1,000 simulation worlds.
+
+| Initial advantage | Theoretical difference | Observed difference | Observed 95% CI |
+|---:|---:|---:|---:|
+| 0% | 0.00 | -9.44 | [-20.70, 1.82] |
+| 1% | 12.32 | 3.20 | [-8.05, 14.45] |
+| 5% | 60.39 | 51.91 | [40.79, 63.04] |
+| 10% | 117.92 | 110.44 | [99.49, 121.39] |
+| 20% | 225.23 | 219.93 | [209.20, 230.67] |
+
+All five theoretical expectations lie within their
+corresponding pointwise confidence intervals. The
+conditions share random seeds and should not be treated
+as independent validation experiments.
+
+### Archived Analysis Files
+
+- [Early-advantage world outcomes](results/controlled_experiments/uncertainty/early_advantage_worlds.csv)
+- [Early-advantage confidence intervals](results/controlled_experiments/uncertainty/early_advantage_uncertainty.csv)
+- [Early-advantage paired comparisons](results/controlled_experiments/uncertainty/early_advantage_paired.csv)
+- [Feedback-strength world outcomes](results/controlled_experiments/uncertainty/feedback_strength_worlds.csv)
+- [Feedback-strength confidence intervals](results/controlled_experiments/uncertainty/feedback_strength_uncertainty.csv)
+- [Feedback-strength paired comparisons](results/controlled_experiments/uncertainty/feedback_strength_paired.csv)
+- [Theoretical and observed popularity differences](results/controlled_experiments/uncertainty/absolute_popularity_analysis.csv)
+
+### Reproducing the Additional Analyses
+
+Run a smoke test:
+
+```bash
+python analyze_controlled_uncertainty.py --smoke
+```
+
+Replay the controlled experiments and calculate uncertainty:
+
+```bash
+python analyze_controlled_uncertainty.py --workers 8
+```
+
+Compare theoretical and observed popularity differences:
+
+```bash
+python analyze_absolute_popularity.py
+```
+
+The theoretical analysis reads the archived world-level
+outcomes and does not execute additional simulations.
+
+Results are written to:
+
+    results/controlled_experiments/uncertainty/
+
+Temporary checkpoints are used to support interrupted
+executions. These checkpoints are not required to inspect
+the archived final results.
+
+Rerunning the analysis may overwrite its corresponding
+output files.

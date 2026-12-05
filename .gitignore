@@ -19,3 +19,5 @@ results/*
 results/**/*_smoke.*
 results/**/console_output.txt
 results/**/analysis_console.txt
+# Temporary controlled-experiment replay checkpoints
+/results/controlled_experiments/uncertainty/checkpoints/
