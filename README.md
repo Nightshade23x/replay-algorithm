@@ -30,9 +30,9 @@ Mean results across 50 parallel worlds.
 | CF (ε = 0.10) | 0.493 | 0.818 | 99.64% | 0.225 | 0.508 | 0.861 |
 | CF (ε = 0.20) | 0.483 | 0.739 | 100% | 0.260 | 0.492 | 0.806 |
 
-![Ranking reproducibility](results/final_comparison_v2/figures/05_rank_reproducibility.png)
+![Mean pairwise Spearman correlations for six recommendation conditions, with jackknife 95% confidence intervals](docs/figures/rank_reproducibility.png)
 
-![CTR versus exposure concentration](results/final_comparison_v2/figures/08_ctr_vs_exposure_gini.png)
+![Mean simulated CTR versus exposure Gini for six recommendation conditions, with 95% confidence intervals on both axes](docs/figures/ctr_vs_exposure_gini.png)
 
 ### Exposure Diversity
 
@@ -45,7 +45,7 @@ Mean results across 50 parallel worlds.
 | CF (ε = 0.10) | 0.745 | 102.6 |
 | CF (ε = 0.20) | 0.789 | 134.5 |
 
-![Effective catalogue size](results/final_comparison_v2/exposure_diversity/figures/02_effective_catalogue_size.png)
+![Mean effective catalogue size for six recommendation conditions, with 95% confidence intervals](docs/figures/effective_catalogue_size.png)
 
 ### Controlled Early-Advantage Experiment
 
@@ -55,9 +55,9 @@ across 1,000 worlds per condition, as reported in the thesis.
 | Initial advantage | Win probability |
 |---:|---:|
 | 0% | 47.7% |
-| 1% | 50.7% |
-| 5% | 62.1% |
-| 10% | 73.9% |
+| 1% | 50.75% |
+| 5% | 62.05% |
+| 10% | 73.85% |
 | 20% | 89.9% |
 
 ### Feedback-Strength Experiment
@@ -278,6 +278,8 @@ Additional settings are available in the experimental
 configuration files.
 
 ## Reproducibility Notes
+
+The thesis results are archived at commit [`7472356`](https://github.com/Nightshade23x/replay-algorithm/commit/7472356a0d19e353ec4b4f3a81ed1cb4232698d0). README figures are presentation-only exports of the archived CSVs. Regenerate them with `python generate_readme_figures.py`; the original result files are unchanged.
 
 The simulations use predefined random seeds, fixed estimated
 preferences and matched stochastic inputs where applicable.
